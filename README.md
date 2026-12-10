@@ -20,13 +20,16 @@ flowchart LR
   CH & OCR & EAN --> R[Report:<br/>changes highlighted]
 ```
 
-## Results
-- Cut barcode misreads **174/180 → 180/180** by **voting across 5 scales** on each scan
-- Caught **95% of erased** and **92% of swapped** characters with per-character print matching
-- Checked **408 packaging codes** against the ERP's EAN master, flagging **10 mismatches**
-- Cut false change areas on half-resolution vendor proofs **164 → 0** across 6 artworks by softening the master to the proof's level of detail before comparing
-- v1.2.5: vendor-code and proof-only text detection caught **11 of 12 planted changes** on a real label (the 12th flagged as low), and large-carton check memory dropped **14+ GB → 7.7 GB**
-- Every release is guarded by a **185-test suite** and a **mutation-test harness** on real artworks
+<!--AUTO-->
+## All results
+- Owned **PackSure**, the QC team's **artwork-vs-proof** desktop app (OCR, barcode, zoning), shipping **v1.2.2-1.2.5**
+- Cut barcode misreads **174/180 to 180/180** by **voting across 5 scales** on each scan
+- Caught **95% of erased** and **92% of swapped** characters by **per-character print matching**
+- Checked **408 packaging codes** against the Oracle EAN master, flagging **10 mismatches**, by decoding artworks
+- Guarded every release with a **185-test suite** and a **mutation-test harness** on real Oracle artworks
+- Cut false change areas on half-resolution vendor proofs **164 to 0** across **6 artworks** by softening the master to the proof's detail before comparing
+- Shipped vendor-code and proof-only text detection, catching **11 of 12 planted changes** on a real label (12th flagged low), and cut large-CFC check memory **14+ GB to 7.7 GB** by keeping zone masks to their own box
+<!--/AUTO-->
 
 ## Engineering choices
 - **Test with planted defects.** The mutation harness edits real artworks (erase, swap, shift) and fails the build if PackSure misses them.
