@@ -32,9 +32,29 @@ flowchart LR
 - Price-checked **27,700 promo photos** from **888 Reliance Smart stores** with a **9-stage OCR funnel**
 - Lifted auto-passes **9,080 to 9,620** (**95%** agree with old pipeline) via **3x price-tag zoom**
 - Built a **₹0 vision-AI reader** for promo shelf photos that falls back across **5 free models on 3 providers** (Gemini, Groq, OpenRouter; **8 Gemini keys**) and waits for each quota reset, scored against a **200-photo answer key**
+- Flagged **354 likely non-compliant shelf tags** across **2 SKUs** by matching OCR prices to the promo offer list
+- Traced unreadable tags to the field app saving every photo at **750x1000** (no hi-res copy exists), pointing to the fix: a **tag close-up photo** in the form
 <!--/AUTO-->
 
-## Engineering choices
+## Second project: promo shelf-price OCR (in progress)
+**Problem.** Merchandisers photograph promo shelf tags in modern-trade stores to prove the offer price is live. 27,700 photos a month were too many to check by hand, and the earlier OCR pipeline could only decide about 22% of them.
+
+```mermaid
+flowchart LR
+  F[Field photos<br/>750x1000] --> O[OCR pass]
+  O --> G{9-stage funnel<br/>brand, SKU, tag, price}
+  G -- unreadable tag --> Z[Find tag + 3x zoom<br/>re-OCR]
+  Z --> G
+  G -- still unsure --> V[Vision AI reader<br/>5 free models, fallback]
+  G & V --> R[Pass / non-compliant / undecided<br/>per store and SKU]
+  R --> K[(200-photo hand-labelled<br/>answer key)]
+```
+
+**Status.** Zoom and vision-AI passes are running. Auto-passes are at 9,620 so far, and 354 tags look non-compliant. A 200-photo hand-labelled answer key will give the true accuracy. The biggest remaining limit is the input itself: the field app saves photos at 750x1000, so the fix is a close-up photo of the tag.
+
+**Choices.** Funnel stages stop at the first failure, so every rejected photo has one clear reason. Cached OCR lets each change be re-scored in minutes. Free model quotas rotate across keys and wait for each reset, so it runs at Rs 0.
+
+## Engineering choices (PackSure)
 - **Test with planted defects.** The mutation harness edits real artworks (erase, swap, shift) and fails the build if PackSure misses them.
 - **Match detail before comparing.** Vendor proofs are often lower resolution; comparing raw pixels flags noise, so the master is degraded to the proof's level first.
 - **Memory per zone.** Masks are kept to each zone's bounding box so very large shipper cases fit on an ordinary laptop.
