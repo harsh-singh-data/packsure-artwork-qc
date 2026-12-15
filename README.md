@@ -29,6 +29,8 @@ flowchart LR
 - Guarded every release with a **185-test suite** and a **mutation-test harness** on real Oracle artworks
 - Cut false change areas on half-resolution vendor proofs **164 to 0** across **6 artworks** by softening the master to the proof's detail before comparing
 - Shipped vendor-code and proof-only text detection, catching **11 of 12 planted changes** on a real label (12th flagged low), and cut large-CFC check memory **14+ GB to 7.7 GB** by keeping zone masks to their own box
+- Price-checked **27,700 promo photos** from **888 Reliance Smart stores** with a **9-stage OCR funnel**
+- Lifted auto-passes **9,080 to 9,620** (**95%** agree with old pipeline) via **3x price-tag zoom**
 <!--/AUTO-->
 
 ## Engineering choices
