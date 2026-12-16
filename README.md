@@ -30,7 +30,7 @@ flowchart LR
 - Cut false change areas on half-resolution vendor proofs **164 to 0** across **6 artworks** by softening the master to the proof's detail before comparing
 - Shipped vendor-code and proof-only text detection, catching **11 of 12 planted changes** on a real label (12th flagged low), and cut large-CFC check memory **14+ GB to 7.7 GB** by keeping zone masks to their own box
 - Price-checked **27,700 promo photos** from **888 Reliance Smart stores** with a **9-stage OCR funnel**
-- Lifted auto-passes **9,080 to 9,620** (**95%** agree with old pipeline) via **3x price-tag zoom**
+- Lifted auto-passes **9,080 to 9,702** (**95.5%** agree with old pipeline, 4,780 of 5,003) via **3x price-tag zoom** and yellow-tag colour detection; scaled to **~6,000 photos/day** batches (OCR settles ~40%, rest queued to free vision AI)
 - Built a **₹0 vision-AI reader** for promo shelf photos that falls back across **5 free models on 3 providers** (Gemini, Groq, OpenRouter; **8 Gemini keys**) and waits for each quota reset; on a **200-photo answer key** it read the shelf price right on **142 of 145** tags and got **97%** of price verdicts right; added a per-person **morning report** (906 photos/day in **14 s**) that also flags blank-frame uploads and re-used photos
 - Flagged **354 likely non-compliant shelf tags** across **2 SKUs** by matching OCR prices to the promo offer list
 - Traced unreadable tags to the field app saving every photo at **750x1000** (no hi-res copy exists), pointing to the fix: a **tag close-up photo** in the form
