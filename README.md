@@ -34,7 +34,7 @@ flowchart LR
 - Built a **₹0 vision-AI reader** for promo shelf photos that falls back across **5 free models on 3 providers** (Gemini, Groq, OpenRouter; **8 Gemini keys**) and waits for each quota reset; on a **200-photo answer key** it read the shelf price right on **142 of 145** tags and got **97%** of price verdicts right; added a per-person **morning report** (906 photos/day in **14 s**) that also flags blank-frame uploads and re-used photos
 - Flagged **354 likely non-compliant shelf tags** across **2 SKUs** by matching OCR prices to the promo offer list
 - Traced unreadable tags to the field app saving every photo at **750x1000** (no hi-res copy exists), pointing to the fix: a **tag close-up photo** in the form
-- Benchmarked **9 readers** (OCR, Gemini Flash/Flash-Lite, Muse Ember, Qwen2.5-VL 3B/7B, Qwen3-VL 8B, Gemma 3, Dheer's pipeline) on one **200-photo answer key**: Gemini **97%**, best open model **88%**, OCR **64%**, old pipeline **42%**; ran open models on a **30 h/week free Kaggle GPU** with per-model runs, time caps and a speed guard
+- Benchmarked **9 readers** (OCR, Gemini Flash/Flash-Lite, Muse Ember, Qwen2.5-VL 3B/7B, Qwen3-VL 8B, Gemma 3, the old pipeline) on one **200-photo answer key**: Gemini **97%**, best open model **88%**, OCR **64%**, old pipeline **42%**; ran open models on a **30 h/week free Kaggle GPU** with per-model runs, time caps and a speed guard
 - Automated the daily feed from **Bizom report 8915** for **9 MT chains**: **1,610 photos / 204 forms** pulled in **3 min** with no failures; designed a **cost-aware waterfall** (OCR -> Gemini -> free backup -> self-hosted open model) that sends the hardest photos to the best reader and keeps GPU use to the leftover only
 <!--/AUTO-->
 
